@@ -51,8 +51,7 @@ released.
 On Linux, Homebrew may also install its own `glibc` and `gcc` first when the
 system's are older than its own or no compiler is found. That is Homebrew's
 rule for every formula, not something this tap asks for: `lfrg` is a static
-binary and needs neither. To avoid the extra download, use the installer
-script on the lanternfish site instead.
+binary and needs neither.
 
 ## Upgrade
 
