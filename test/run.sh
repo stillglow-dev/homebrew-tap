@@ -256,6 +256,13 @@ m=$({
 expect_refuse "blank line in the middle" "$m" "$VER" "$BASE"
 m=$(printf '%s' "$(cat "$FIX")" | mf no-final-newline)
 expect_refuse "no final newline" "$m" "$VER" "$BASE"
+# Every line valid, and the last one an ignored asset whose name is still valid
+# with its last character cut off: without the newline check this would pass.
+m=$({
+  cat "$FIX"
+  printf '%s  extra-asset.txt' "$H1"
+} | mf no-final-newline-valid)
+WANT='newline' expect_refuse "no final newline, every line valid" "$m" "$VER" "$BASE"
 m=$(sed 's/$/\r/' "$FIX" | mf crlf)
 expect_refuse "CRLF line ends" "$m" "$VER" "$BASE"
 m=$({
@@ -299,11 +306,29 @@ do
 done
 
 # Base URL is Ruby source in the output: allowlist.
-for b in "" http://github.com/x/y "$BASE/" "ftp://x/y" "https://" "https:///x" 'https://x/y"' 'https://x/y#{1}' 'https://x/y#z' 'https://x/y\z' 'https://x/y z' 'https://x/y?a=b' 'https://x/y%0a' "https://x/y'" 'https://x/y
-' 'https://user@x/y' 'https://x/y;z' 'https://x/../y' 'https://x//y' 'https://x:99999999/y'
+for b in "" http://github.com/x/v0.1.0 "$BASE/" "ftp://x/v0.1.0" "https://" "https:///x" 'https://x/v0.1.0"' 'https://x/v0.1.0#{1}' 'https://x/v0.1.0#z' 'https://x/v0.1.0\z' 'https://x/v0.1.0 z' 'https://x/v0.1.0?a=b' 'https://x/v0.1.0%0a' "https://x/v0.1.0'" 'https://x/v0.1.0
+' 'https://user@x/v0.1.0' 'https://x/v0.1.0;z' 'https://x/../v0.1.0' 'https://x//v0.1.0' 'https://x:99999999/v0.1.0' \
+  'https://x:65536/v0.1.0' 'https://x:99999/v0.1.0' 'https://x:0/v0.1.0' 'https://x:/v0.1.0'
 do
   WANT='--base-url' expect_refuse "base url '$b'" "$FIX" "$VER" "$b"
 done
+
+# The last path segment must be v<VERSION>: a URL for another release would
+# put another release's archives (with this manifest's hashes) in the formula.
+for b in https://github.com/stillglow-dev/lanternfish/releases/download/v0.1.1 \
+  https://github.com/stillglow-dev/lanternfish/releases/download/0.1.0 \
+  https://github.com/stillglow-dev/lanternfish/releases/download \
+  https://github.com/stillglow-dev/lanternfish/releases/download/v0.1.0-rc1 \
+  https://github.com/stillglow-dev/lanternfish/releases/download/v0.1.0/assets \
+  https://github.com/stillglow-dev/lanternfish/releases/download/v0.1.00 \
+  https://github.com/stillglow-dev/lanternfish/releases/download/V0.1.0 \
+  https://example.com
+do
+  WANT='--base-url' expect_refuse "base url without /v$VER at the end '$b'" "$FIX" "$VER" "$b"
+done
+# Not over-tight: a mirror with a port and a short path still works.
+if gen --manifest "$FIX" --version "$VER" --base-url https://example.com:65535/v0.1.0 >"$T/mirror.rb" 2>/dev/null &&
+  grep -q '"https://example.com:65535/v0.1.0/lanternfish-client-0.1.0-aarch64-apple-darwin.tar.gz"' "$T/mirror.rb"; then ok; else bad "a valid base url with a port was refused"; fi
 
 # Usage errors.
 out="$T/u.rb"
