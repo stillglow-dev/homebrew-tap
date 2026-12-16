@@ -1,0 +1,9 @@
+lanternfish-release 0.1.0
+dee251fe85935480d6f335eefc5de0a2585679a7139a6d9ba937123b4f130990  BUILDINFO-aarch64-apple-darwin.json
+e0a1ccfc7cb5edf96af6cc6854f2f298b43c2362d5c6d19da57acb6e80c76f86  BUILDINFO-aarch64-unknown-linux-gnu.json
+44155a46be8892670f0207b9dd1d52c7dfa4d71cc873e6922f4024e9bfc56328  BUILDINFO-x86_64-unknown-linux-gnu.json
+06ea48c7638399cfa498799b4dc9859e4cdf1d735f556c4e2a6973839937ad31  lanternfish-0.1.0-aarch64-unknown-linux-gnu.tar.gz
+8f2f01da0673c046fa0602464d7e9325c234aef809ba082478e3fcb6e87460bb  lanternfish-0.1.0-x86_64-unknown-linux-gnu.tar.gz
+aabba7be06a2b3f2318b8bb57dea34acfcb9357cb49620795a4cc95195e5ab10  lanternfish-client-0.1.0-aarch64-apple-darwin.tar.gz
+7a54720ddb238a471952fc59bb7ec56bb6a331d5cc7b1a45479a9b64c7240559  lanternfish-client-0.1.0-aarch64-unknown-linux-musl.tar.gz
+abb9b51eb341693b4777cdc57cfa59110a10640b615ba1f1d07b48b3f60e311e  lanternfish-client-0.1.0-x86_64-unknown-linux-musl.tar.gz
