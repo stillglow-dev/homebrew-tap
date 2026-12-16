@@ -48,6 +48,12 @@ The formula pins the download by SHA-256, taken from the release's
 manifest, so Homebrew refuses a file that differs from the one that was
 released.
 
+On Linux, Homebrew may also install its own `glibc` and `gcc` first when the
+system's are older than its own or no compiler is found. That is Homebrew's
+rule for every formula, not something this tap asks for: `lfrg` is a static
+binary and needs neither. To avoid the extra download, use the installer
+script on the lanternfish site instead.
+
 ## Upgrade
 
 ```sh
@@ -58,10 +64,11 @@ brew update && brew upgrade lfrg
 
 ```sh
 brew uninstall lfrg
-brew untap stillglow-dev/tap     # optional: removes the tap itself
+brew untap stillglow-dev/tap                    # optional: removes the tap itself
+brew untrust --formula stillglow-dev/tap/lfrg   # optional: takes back trust, if `brew trust` still lists it
 ```
 
-Uninstalling also drops the formula's trust entry. Nothing else is left behind:
+Nothing else is left behind:
 the tap installs only `bin/lfrg` and the licence files, writes no
 configuration, and does not touch your shell start-up files.
 
