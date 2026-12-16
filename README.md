@@ -82,10 +82,10 @@ configuration, and does not touch your shell start-up files.
 
 ## For maintainers
 
-`scripts/gen-lfrg-formula.py` is lfrg's own generator; other formulae
-need not use it. `Formula/lfrg.rb` is generated, never edited by hand. After each release, run
-the generator on that release's `MANIFEST` (its signature checked first, by
-whoever fetched it) and commit the result:
+`scripts/gen-lfrg-formula.py` is lfrg's own generator; other formulae need not
+use it. `Formula/lfrg.rb` is generated, never edited by hand. After each
+release, run the generator on that release's `MANIFEST` (its signature checked
+first, by whoever fetched it) and commit the result:
 
 ```sh
 python3 -I scripts/gen-lfrg-formula.py \
@@ -114,11 +114,13 @@ and a change to the script, not a silent skip).
 
 Test it with `test/run.sh` (macOS `/bin/bash` 3.2 is enough). It checks that
 the committed `Formula/lfrg.rb` equals the generator's output for the
-published v0.1.0 manifest in `test/fixtures/lfrg/`, and every refusal. To check the
-formula with Homebrew itself, use a throwaway Homebrew, not your own. `brew audit` refuses on a tap that is
-not trusted (on Homebrew 7 `brew style` runs anyway), so run `brew trust stillglow-dev/tap` there first, then
+published v0.1.0 manifest in `test/fixtures/lfrg/`, and every refusal. To
+check the formula with Homebrew itself, use a throwaway Homebrew, not your
+own. `brew audit` refuses on a tap that is not trusted (on Homebrew 7 `brew
+style` runs anyway), so run `brew trust stillglow-dev/tap` there first, then
 `brew style stillglow-dev/tap`, `brew audit --strict --online
-stillglow-dev/tap/lfrg` and `brew readall --os=all --arch=all stillglow-dev/tap`.
+stillglow-dev/tap/lfrg` and `brew readall --os=all --arch=all
+stillglow-dev/tap`.
 
 ## Licence
 
