@@ -141,6 +141,9 @@ do
 done
 if grep -q 'BUILDINFO\|lanternfish-0\.1\.0-' "$T/g1"; then bad "formula mentions a server archive"; else ok; fi
 
+# Intel macOS is refused with a message, not left to a load error.
+if grep -q 'disable!.*Intel Macs' "$T/g1"; then ok; else bad "formula does not refuse Intel macOS"; fi
+
 # Ruby syntax, when a ruby is installed.
 if command -v ruby >/dev/null 2>&1
 then

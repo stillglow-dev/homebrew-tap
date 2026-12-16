@@ -137,9 +137,13 @@ class Lfrg < Formula
   license "Apache-2.0"
 
   on_macos do
-    on_arm do
-      url "@BASE@/lanternfish-client-@VERSION@-aarch64-apple-darwin.tar.gz"
-      sha256 "@SHA_aarch64-apple-darwin@"
+    # Apple silicon only. Intel Macs get the same file here so that the
+    # formula loads, and are then refused with a message.
+    url "@BASE@/lanternfish-client-@VERSION@-aarch64-apple-darwin.tar.gz"
+    sha256 "@SHA_aarch64-apple-darwin@"
+
+    on_intel do
+      disable! date: "2026-12-15", because: "has no build for Intel Macs, only for Apple silicon"
     end
   end
 
