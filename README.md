@@ -44,7 +44,7 @@ runs on your machine, so trust is your decision to run this tap's code. See
 - `brew trust` lists what is trusted; `brew untrust --formula
   stillglow-dev/tap/lfrg` takes trust back.
 
-The formula pins the download by SHA-256, taken from the release's signed
+The formula pins the download by SHA-256, taken from the release's
 manifest, so Homebrew refuses a file that differs from the one that was
 released.
 
@@ -63,9 +63,7 @@ brew untap stillglow-dev/tap     # optional: removes the tap itself
 
 Uninstalling also drops the formula's trust entry. Nothing else is left behind:
 the tap installs only `bin/lfrg` and the licence files, writes no
-configuration, and does not touch your shell start-up files. The client's own
-settings, if you made any, are in `~/.config/lanternfish` and stay until you
-delete them.
+configuration, and does not touch your shell start-up files.
 
 ## For maintainers
 
