@@ -78,7 +78,7 @@ the generator on that release's `MANIFEST` (its signature checked first, by
 whoever fetched it) and commit the result:
 
 ```sh
-python3 -I scripts/gen-formula.py \
+python3 -I scripts/gen-lfrg-formula.py \
   --manifest MANIFEST \
   --version 0.1.0 \
   --base-url https://github.com/stillglow-dev/lanternfish/releases/download/v0.1.0 \
@@ -92,7 +92,7 @@ python3 -I scripts/gen-formula.py \
 | `--base-url URL` | Where the assets are served: `https://`, no trailing slash, no query or special characters. |
 | `--out FILE` | Written in full or not at all. Without it the formula goes to standard output. |
 
-Exit status: 0 written; 1 input refused (a `gen-formula:` line on standard
+Exit status: 0 written; 1 input refused (a `gen-lfrg-formula:` line on standard
 error says why); 2 wrong arguments. The script needs Python 3 and nothing
 else. It reads only the three client archives
 (`lanternfish-client-V-aarch64-apple-darwin`, `-aarch64-unknown-linux-musl`,

@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# Tests for scripts/gen-formula.py. Works with macOS /bin/bash 3.2.
+# Tests for scripts/gen-lfrg-formula.py. Works with macOS /bin/bash 3.2.
 #
 #   test/run.sh
 #
 # 1. The committed Formula/lfrg.rb equals the generator's output for the
-#    published v0.1.0 manifest (test/fixtures/MANIFEST-0.1.0).
+#    published v0.1.0 manifest (test/fixtures/lfrg/MANIFEST-0.1.0).
 # 2. Every refusal exits non-zero, prints nothing on stdout, writes no
 #    output file, leaves an existing output file as it was, and does not
 #    crash (no Python traceback).
 # shellcheck disable=SC2250,SC2312
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
-GEN="$ROOT/scripts/gen-formula.py"
-FIX="$ROOT/test/fixtures/MANIFEST-0.1.0"
+GEN="$ROOT/scripts/gen-lfrg-formula.py"
+FIX="$ROOT/test/fixtures/lfrg/MANIFEST-0.1.0"
 VER=0.1.0
 BASE=https://github.com/stillglow-dev/lanternfish/releases/download/v0.1.0
 T="$(mktemp -d "${TMPDIR:-/tmp}/tap-test.XXXXXX")" || exit 2
@@ -73,9 +73,9 @@ expect_refuse()
   then
     bad "$name: crashed: $(tail -1 "$se")"; return
   fi
-  if ! grep -q '^gen-formula: ' "$se"
+  if ! grep -q '^gen-lfrg-formula: ' "$se"
   then
-    bad "$name: no 'gen-formula:' message"; return
+    bad "$name: no 'gen-lfrg-formula:' message"; return
   fi
   ok
   # The same refusal must also leave an existing file alone.
