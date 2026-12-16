@@ -9,7 +9,8 @@
              Its signature (MANIFEST.sig) is checked by whoever fetched the
              file; this script reads the text only.
 --version    the release version; it must equal the manifest header.
---base-url   where the assets are served, with no trailing slash, e.g.
+--base-url   where the assets are served, with no trailing slash, ending in
+             /vVERSION (the release's own directory), e.g.
              https://github.com/stillglow-dev/lanternfish/releases/download/v0.1.0
 --out        the file to write. Without it the formula goes to standard output.
              The file is written in full or not at all (a temporary file in
@@ -69,7 +70,7 @@ def check_version(version):
         refuse("--version %r is not MAJOR.MINOR.PATCH (digits only)" % version)
 
 
-def check_base_url(base_url):
+def check_base_url(base_url, version):
     if not BASE_URL_RE.fullmatch(base_url) or ".." in base_url.split("://", 1)[1]:
         refuse(
             "--base-url %r is not a plain https URL with no trailing slash, query, "
@@ -78,6 +79,8 @@ def check_base_url(base_url):
     host_port = base_url.split("://", 1)[1].split("/", 1)[0]
     if ":" in host_port and not 0 < int(host_port.rsplit(":", 1)[1]) < 65536:
         refuse("--base-url %r has a bad port" % base_url)
+    if base_url.rsplit("/", 1)[1] != "v" + version:
+        refuse("--base-url %r does not end in /v%s" % (base_url, version))
 
 
 def read_manifest(path):
@@ -229,7 +232,7 @@ def main(argv):
     try:
         version, base_url = args["--version"], args["--base-url"]
         check_version(version)
-        check_base_url(base_url)
+        check_base_url(base_url, version)
         digests = parse_manifest(read_manifest(args["--manifest"]), version)
         text = render(version, base_url, digests)
         if "--out" in args:
