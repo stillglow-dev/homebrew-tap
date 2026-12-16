@@ -194,7 +194,7 @@ expect_refuse "unknown client-like name" "$m" $VER $BASE
 
 # Version argument is Ruby source in the output: allowlist.
 for v in "" v0.1.0 0.1 0.1.0.0 '0.1.0"' '0.1.0#{system(1)}' '0.1.0 ' ' 0.1.0' '0.1.0
-' 0.1.0-  0.1.0-rc/1 '٠.١.٠' 0.1.0+build; do
+' 0.1.0-  0.1.0-rc.1 0.1.0-rc/1 '٠.١.٠' 0.1.0+build; do
   WANT='--version' expect_refuse "version argument '$v'" "$FIX" "$v" $BASE
 done
 

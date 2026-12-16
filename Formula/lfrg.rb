@@ -2,7 +2,6 @@
 class Lfrg < Formula
   desc "Permission-aware code search client with ripgrep-compatible flags"
   homepage "https://github.com/stillglow-dev/lanternfish"
-  version "0.1.0"
   license "Apache-2.0"
 
   on_macos do

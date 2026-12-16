@@ -36,15 +36,15 @@ import tempfile
 
 MAX_MANIFEST_BYTES = 1 << 20
 
-# target triple -> (formula block, key). The formula has no Intel macOS entry
-# on purpose; the template refuses it with a message.
+# The client targets the formula serves. Intel macOS is not among them, on
+# purpose: the template refuses it with a message.
 TARGETS = (
     "aarch64-apple-darwin",
     "aarch64-unknown-linux-musl",
     "x86_64-unknown-linux-musl",
 )
 
-VERSION_RE = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+(?:-[a-z]+\.[0-9]+)?", re.ASCII)
+VERSION_RE = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+", re.ASCII)
 HASH_RE = re.compile(r"[0-9a-f]{64}", re.ASCII)
 NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*", re.ASCII)
 # https://HOST[:PORT]/PATH with no query, fragment, userinfo or Ruby-significant
@@ -66,7 +66,7 @@ def refuse(message):
 
 def check_version(version):
     if not VERSION_RE.fullmatch(version):
-        refuse("--version %r is not MAJOR.MINOR.PATCH or MAJOR.MINOR.PATCH-pre.N" % version)
+        refuse("--version %r is not MAJOR.MINOR.PATCH (digits only)" % version)
 
 
 def check_base_url(base_url):
@@ -134,7 +134,6 @@ TEMPLATE = """\
 class Lfrg < Formula
   desc "Permission-aware code search client with ripgrep-compatible flags"
   homepage "https://github.com/stillglow-dev/lanternfish"
-  version "@VERSION@"
   license "Apache-2.0"
 
   on_macos do
