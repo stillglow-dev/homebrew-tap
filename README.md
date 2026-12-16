@@ -48,10 +48,10 @@ The formula pins the download by SHA-256, taken from the release's
 manifest, so Homebrew refuses a file that differs from the one that was
 released.
 
-On Linux, Homebrew may also install its own `glibc` and `gcc` first when the
-system's are older than its own or no compiler is found. That is Homebrew's
-rule for every formula, not something this tap asks for: `lfrg` is a static
-binary and needs neither.
+On Linux with a system glibc older than 2.39 (Ubuntu 22.04 has 2.35), Homebrew
+first installs its own `glibc` and a compiler toolchain, about 600 MB in our
+test. That is Homebrew's rule for every formula, not something this tap asks
+for: `lfrg` is a static binary and needs neither.
 
 ## Upgrade
 
