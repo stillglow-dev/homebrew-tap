@@ -5,13 +5,16 @@ class Lfrg < Formula
   license "Apache-2.0"
 
   on_macos do
-    # Apple silicon only. Intel Macs get the same file here so that the
-    # formula loads, and are then refused with a message.
-    url "https://github.com/stillglow-dev/lanternfish/releases/download/v0.1.0/lanternfish-client-0.1.0-aarch64-apple-darwin.tar.gz"
-    sha256 "aabba7be06a2b3f2318b8bb57dea34acfcb9357cb49620795a4cc95195e5ab10"
-
+    on_arm do
+      url "https://github.com/stillglow-dev/lanternfish/releases/download/v0.1.0/lanternfish-client-0.1.0-aarch64-apple-darwin.tar.gz"
+      sha256 "aabba7be06a2b3f2318b8bb57dea34acfcb9357cb49620795a4cc95195e5ab10"
+    end
     on_intel do
+      # No Intel build exists. The Apple silicon file is named only so that
+      # the formula loads; the formula is disabled here and is never fetched.
       disable! date: "2026-12-15", because: "has no build for Intel Macs, only for Apple silicon"
+      url "https://github.com/stillglow-dev/lanternfish/releases/download/v0.1.0/lanternfish-client-0.1.0-aarch64-apple-darwin.tar.gz"
+      sha256 "aabba7be06a2b3f2318b8bb57dea34acfcb9357cb49620795a4cc95195e5ab10"
     end
   end
 
