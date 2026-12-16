@@ -1,32 +1,28 @@
-# Homebrew tap for lfrg
+# stillglow Homebrew tap
 
-`lfrg` is the client of [lanternfish](https://github.com/stillglow-dev/lanternfish), a
-permission-aware code search engine. It takes `rg`'s flags and searches only
-what you may see. This tap installs the prebuilt client from the lanternfish
-GitHub release. It is for macOS on Apple silicon and Linux on x86_64 or arm64.
-Intel Macs are not supported: the formula refuses them with a message.
+Homebrew formulae for [stillglow](https://github.com/stillglow-dev) tools.
+
+| Formula | What it is |
+|---|---|
+| `lfrg` | The client of [lanternfish](https://github.com/stillglow-dev/lanternfish), a permission-aware code search engine. |
 
 ## Install
 
-```sh
-brew tap stillglow-dev/tap && brew install stillglow-dev/tap/lfrg
-```
-
-or, in one command (Homebrew taps the repository for you):
+Install by the full name, which also taps this repository for you:
 
 ```sh
 brew install stillglow-dev/tap/lfrg
 ```
 
-Check it:
+or in two commands:
 
 ```sh
-lfrg --version
+brew tap stillglow-dev/tap && brew install stillglow-dev/tap/lfrg
 ```
 
-Always give the full name `stillglow-dev/tap/lfrg`. After `brew tap` alone,
-the short `brew install lfrg` is refused until you trust the formula (see
-below).
+Always give the full name, `stillglow-dev/tap/<formula>`. After `brew tap`
+alone, the short `brew install lfrg` is refused until you trust the formula
+(see below).
 
 ## Trust
 
@@ -40,9 +36,22 @@ runs on your machine, so trust is your decision to run this tap's code. See
 - `brew trust --formula stillglow-dev/tap/lfrg` does the same without
   installing, so that the short `brew install lfrg` and `brew upgrade` work.
 - `brew trust stillglow-dev/tap` trusts the whole tap, including formulae it
-  gets later. Prefer trusting only the formula.
+  gets later. Prefer trusting only the formula you want.
 - `brew trust` lists what is trusted; `brew untrust --formula
   stillglow-dev/tap/lfrg` takes trust back.
+
+## lfrg
+
+`lfrg` takes `rg`'s flags and searches only what you may see. This tap
+installs the prebuilt client from the lanternfish GitHub release. It is for
+macOS on Apple silicon and Linux on x86_64 or arm64. Intel Macs are not
+supported: the formula refuses them with a message.
+
+Check it:
+
+```sh
+lfrg --version
+```
 
 The formula pins the download by SHA-256, taken from the release's
 manifest, so Homebrew refuses a file that differs from the one that was
@@ -53,13 +62,13 @@ first installs its own `glibc` and a compiler toolchain, about 600 MB in our
 test. That is Homebrew's rule for every formula, not something this tap asks
 for: `lfrg` is a static binary and needs neither.
 
-## Upgrade
+### Upgrade
 
 ```sh
 brew update && brew upgrade lfrg
 ```
 
-## Uninstall
+### Uninstall
 
 ```sh
 brew uninstall lfrg
@@ -73,7 +82,8 @@ configuration, and does not touch your shell start-up files.
 
 ## For maintainers
 
-`Formula/lfrg.rb` is generated, never edited by hand. After each release, run
+`scripts/gen-lfrg-formula.py` is lfrg's own generator; other formulae
+need not use it. `Formula/lfrg.rb` is generated, never edited by hand. After each release, run
 the generator on that release's `MANIFEST` (its signature checked first, by
 whoever fetched it) and commit the result:
 
@@ -89,7 +99,7 @@ python3 -I scripts/gen-lfrg-formula.py \
 |---|---|
 | `--manifest FILE` | The release `MANIFEST`: first line `lanternfish-release VERSION`, then `<sha256>  <file name>` lines. |
 | `--version V` | `MAJOR.MINOR.PATCH`, digits only. Must equal the manifest's header. |
-| `--base-url URL` | Where the assets are served: `https://`, no trailing slash, no query or special characters. |
+| `--base-url URL` | Where the assets are served: `https://`, ending in `/vVERSION`, no trailing slash, no query or special characters. |
 | `--out FILE` | Written in full or not at all. Without it the formula goes to standard output. |
 
 Exit status: 0 written; 1 input refused (a `gen-lfrg-formula:` line on standard
@@ -104,10 +114,9 @@ and a change to the script, not a silent skip).
 
 Test it with `test/run.sh` (macOS `/bin/bash` 3.2 is enough). It checks that
 the committed `Formula/lfrg.rb` equals the generator's output for the
-published v0.1.0 manifest in `test/fixtures/`, and every refusal. To check the
-formula with Homebrew itself, use a throwaway Homebrew, not your own: Homebrew
-refuses `brew audit` and `brew style` on a tap that is not trusted, so run
-`brew trust stillglow-dev/tap` there first, then
+published v0.1.0 manifest in `test/fixtures/lfrg/`, and every refusal. To check the
+formula with Homebrew itself, use a throwaway Homebrew, not your own. `brew audit` refuses on a tap that is
+not trusted (on Homebrew 7 `brew style` runs anyway), so run `brew trust stillglow-dev/tap` there first, then
 `brew style stillglow-dev/tap`, `brew audit --strict --online
 stillglow-dev/tap/lfrg` and `brew readall --os=all --arch=all stillglow-dev/tap`.
 
