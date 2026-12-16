@@ -136,27 +136,39 @@ m=$( { echo "lanternfish-release 0.1.0"; echo "lanternfish-release 0.1.0"; grep 
 expect_refuse "duplicate header" "$m" $VER $BASE
 
 # Malformed lines.
-badline() {  # NAME REPLACEMENT-LINE-FOR-MAC
+# An ignored-looking extra line that is malformed must still be refused (the
+# generator reads every line), and so must a damaged line for a real target.
+X=lanternfish-0.1.0-extra.tar.gz
+badline() {  # NAME LINE: LINE is added to the real manifest
   local m
-  m=$(sed "s|^.*  $CLIENT_MAC\$|$2|" "$FIX" | mf "bad-$1")
+  m=$( { cat "$FIX"; printf '%b\n' "$2"; } | mf "bad-$1")
   expect_refuse "malformed: $1" "$m" $VER $BASE
 }
-badline upper-hash "$(echo $H1 | tr a-f A-F)  $CLIENT_MAC"
-badline short-hash "${H1%?}  $CLIENT_MAC"
-badline long-hash "${H1}0  $CLIENT_MAC"
-badline nonhex-hash "${H1%?}g  $CLIENT_MAC"
-badline one-space "$H1 $CLIENT_MAC"
-badline three-spaces "$H1   $CLIENT_MAC"
-badline tab "$H1\t$CLIENT_MAC"
-badline star-binary-mode "$H1 *$CLIENT_MAC"
-badline trailing-space "$H1  $CLIENT_MAC "
-badline leading-space " $H1  $CLIENT_MAC"
+badreal() {  # NAME LINE: LINE replaces the entry of the macOS client
+  local m
+  m=$(sed "s|^.*  $CLIENT_MAC\$|$2|" "$FIX" | mf "badreal-$1")
+  expect_refuse "malformed real entry: $1" "$m" $VER $BASE
+}
+badline upper-hash "$(echo $H1 | tr a-f A-F)  $X"
+badline short-hash "${H1%?}  $X"
+badline long-hash "${H1}0  $X"
+badline nonhex-hash "${H1%?}g  $X"
+badline one-space "$H1 $X"
+badline three-spaces "$H1   $X"
+badline tab "$H1\t$X"
+badline star-binary-mode "$H1 *$X"
+badline trailing-space "$H1  $X "
+badline leading-space " $H1  $X"
 badline no-name "$H1  "
-badline no-hash "  $CLIENT_MAC"
-badline slash-in-name "$H1  ../$CLIENT_MAC"
-badline quote-in-name "$H1  $CLIENT_MAC\"x"
-badline interp-in-name "$H1  \${x}$CLIENT_MAC"
+badline no-hash "  $X"
+badline slash-in-name "$H1  ../$X"
+badline quote-in-name "$H1  a\"x"
+badline interp-in-name "$H1  \${x}$X"
 badline hash-only "$H1"
+badline empty-fields "  "
+badreal upper-hash "$(echo $H1 | tr a-f A-F)  $CLIENT_MAC"
+badreal short-hash "${H1%?}  $CLIENT_MAC"
+badreal one-space "$H1 $CLIENT_MAC"
 m=$( { cat "$FIX"; echo; } | mf blank-end)
 expect_refuse "blank line at end" "$m" $VER $BASE
 m=$( { head -2 "$FIX"; echo; tail -n +3 "$FIX"; } | mf blank-mid)
