@@ -6,26 +6,26 @@ class Lfrg < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/stillglow-dev/lanternfish/releases/download/v0.2.1/lanternfish-client-0.2.1-aarch64-apple-darwin.tar.gz"
-      sha256 "e348c20f3bdf9e8a8897d89cc77ea54a6976cb0ba3fe3120bcfc8278f97d80b5"
+      url "https://github.com/stillglow-dev/lanternfish/releases/download/v0.2.2/lanternfish-client-0.2.2-aarch64-apple-darwin.tar.gz"
+      sha256 "ff8c0151e8eb82b7e72c0c3362f17fcd26ef163e4577099d0280de455e0980b5"
     end
     on_intel do
       # No Intel build exists. The Apple silicon file is named only so that
       # the formula loads; the formula is disabled here and is never fetched.
       disable! date: "2026-12-15", because: "has no build for Intel Macs, only for Apple silicon"
-      url "https://github.com/stillglow-dev/lanternfish/releases/download/v0.2.1/lanternfish-client-0.2.1-aarch64-apple-darwin.tar.gz"
-      sha256 "e348c20f3bdf9e8a8897d89cc77ea54a6976cb0ba3fe3120bcfc8278f97d80b5"
+      url "https://github.com/stillglow-dev/lanternfish/releases/download/v0.2.2/lanternfish-client-0.2.2-aarch64-apple-darwin.tar.gz"
+      sha256 "ff8c0151e8eb82b7e72c0c3362f17fcd26ef163e4577099d0280de455e0980b5"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/stillglow-dev/lanternfish/releases/download/v0.2.1/lanternfish-client-0.2.1-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "8a2db57ed9af72ee31d38f9db8c3ce760c9708fe85c235f88b2adc139fc97d04"
+      url "https://github.com/stillglow-dev/lanternfish/releases/download/v0.2.2/lanternfish-client-0.2.2-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "e8b7cee286b1ff3d43ce8862bd799d9912fee1d1ad56b039a59997e31b77a758"
     end
     on_intel do
-      url "https://github.com/stillglow-dev/lanternfish/releases/download/v0.2.1/lanternfish-client-0.2.1-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "cf0f69f667c2b83f895f3085c41754e17e498646a2ce2f9307a4e4b6ce4eac43"
+      url "https://github.com/stillglow-dev/lanternfish/releases/download/v0.2.2/lanternfish-client-0.2.2-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "e13acfe327ed644138ae18e8252fcfb2ae78b03de935616dfdaff736eb8548fe"
     end
   end
 
